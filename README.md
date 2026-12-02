@@ -35,6 +35,7 @@ This downloads a standalone `chezmoi` binary, prompts for a few configuration va
 | **File manager** | [Yazi](https://yazi-rs.github.io/) |
 | **Prompt** | [Starship](https://starship.rs/) (Fish, Zsh, Bash) |
 | **Runtime manager** | [Mise](https://mise.jdx.dev/) (Node, Python, Go) |
+| **Browser** | [Firefox](https://www.mozilla.org/firefox/) + [Betterfox](https://github.com/yokoffing/Betterfox) |
 | **Package manager** | Homebrew (macOS + Linux), Pacman/Paru (Arch), Apt (Debian) |
 
 ## Architecture
@@ -93,6 +94,8 @@ All install scripts (except fisher) are skipped when `install_packages = false`.
 | `run_onchange_after_install-mise-tools.sh.tmpl` | mise config changes | Installs runtime tools |
 | `run_onchange_after_install-fisher.sh.tmpl` | fish_plugins changes | Bootstraps fisher and syncs plugins |
 | `run_once_after_set-default-shell.sh.tmpl` | Once | Sets fish as login shell |
+| `run_once_after_set-default-browser.sh.tmpl` | Once (Linux) | Sets Firefox as default browser via `xdg-settings` |
+| `run_after_apply-betterfox.sh.tmpl` | Always (non-WSL) | Assembles Betterfox `user.js` + overrides into default profile |
 | `run_once_after_configure-ssh-includes.sh.tmpl` | Once (work machines) | Wires up SSH config.d |
 | `run_after_configure-git-remote.sh.tmpl` | Always | Converts chezmoi remote to SSH |
 

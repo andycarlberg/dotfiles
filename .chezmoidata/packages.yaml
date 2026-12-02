@@ -28,6 +28,7 @@ packages:
         - zellij
         - yazi
         - fd
+        - firefox
       paru:
         - check-broken-packages-pacman-hook-git
         - pacdiff-pacman-hook-git
@@ -40,6 +41,7 @@ packages:
         - git
         - fish
         - ghostty
+        - firefox
   darwin:
     brew:
       - gcc
@@ -48,6 +50,7 @@ packages:
       - fish
     casks:
       - ghostty
+      - firefox
 
 paths:
   - .local/bin

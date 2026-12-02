@@ -1,0 +1,52 @@
+/****************************************************************************
+ * SMOOTHFOX: NATURAL SMOOTH SCROLLING V3 [MODIFIED]                        *
+****************************************************************************/
+// Recommended for 120Hz+ displays
+user_pref("apz.overscroll.enabled", true); // DEFAULT NON-LINUX
+user_pref("general.smoothScroll", true); // DEFAULT
+user_pref("general.smoothScroll.msdPhysics.continuousMotionMaxDeltaMS", 12);
+user_pref("general.smoothScroll.msdPhysics.enabled", true);
+user_pref("general.smoothScroll.msdPhysics.motionBeginSpringConstant", 600);
+user_pref("general.smoothScroll.msdPhysics.regularSpringConstant", 650);
+user_pref("general.smoothScroll.msdPhysics.slowdownMinDeltaMS", 25);
+user_pref("general.smoothScroll.msdPhysics.slowdownMinDeltaRatio", "2");
+user_pref("general.smoothScroll.msdPhysics.slowdownSpringConstant", 250);
+user_pref("general.smoothScroll.currentVelocityWeighting", "1");
+user_pref("general.smoothScroll.stopDecelerationWeighting", "1");
+user_pref("mousewheel.default.delta_multiplier_y", 300); // 250-400; adjust to taste
+
+/****************************************************************************
+ * COMMON OVERRIDES                                                         *
+****************************************************************************/
+// Enable container tabs (pair with Multi-Account Containers extension)
+user_pref("privacy.userContext.enabled", true);
+
+// Re-enable URL bar search engine suggestions
+user_pref("browser.search.suggest.enabled", true);
+
+/****************************************************************************
+ * OPTIONAL HARDENING                                                       *
+****************************************************************************/
+// Disable built-in password, address, and credit card autofill (using Bitwarden; keeps passkeys)
+user_pref("signon.rememberSignons", false);
+user_pref("extensions.formautofill.addresses.enabled", false);
+user_pref("extensions.formautofill.creditCards.enabled", false);
+
+// DNS-over-HTTPS: Quad9 with Increased Protection (falls back to local DNS on captive portals/corporate networks)
+user_pref("network.trr.mode", 2);
+user_pref("network.trr.uri", "https://dns.quad9.net/dns-query");
+user_pref("network.trr.max-fails", 5);
+
+// Hide Top Sites shortcuts, weather widget, and URL bar top-sites dropdown
+user_pref("browser.newtabpage.activity-stream.feeds.topsites", false);
+user_pref("browser.newtabpage.activity-stream.showWeather", false);
+user_pref("browser.urlbar.suggest.topsites", false);
+
+// Disable Firefox Sync and suppress Firefox View tour
+user_pref("identity.fxaccounts.enabled", false);
+user_pref("browser.firefox-view.feature-tour", "{\"screen\":\"\",\"complete\":true}");
+
+/****************************************************************************
+ * PERSONAL OVERRIDES                                                       *
+****************************************************************************/
+// Add future personal or templated overrides below.

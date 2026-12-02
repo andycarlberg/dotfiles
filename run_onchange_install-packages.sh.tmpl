@@ -31,8 +31,8 @@ fi
 {{ $pacman_cmd := "" -}}
 {{ range .packages.linux.arch.pacman -}}
   {{- $native_map = set $native_map (toString .) true -}}
-  {{- if and (eq . "ghostty") $is_wsl -}}
-    {{/* Skip ghostty on WSL */}}
+  {{- if and (or (eq . "ghostty") (eq . "firefox")) $is_wsl -}}
+    {{/* Skip GUI apps on WSL */}}
   {{- else -}}
     {{ $pacman_cmd = printf "%s %s" $pacman_cmd (. | quote) -}}
   {{- end -}}
@@ -50,7 +50,11 @@ paru -Sy --needed {{ $paru_cmd }}
 {{ $apt_cmd := "" -}}
 {{ range .packages.linux.debian.apt -}}
   {{- $native_map = set $native_map (toString .) true -}}
-  {{ $apt_cmd = printf "%s %s" $apt_cmd (. | quote) -}}
+  {{- if and (or (eq . "ghostty") (eq . "firefox")) $is_wsl -}}
+    {{/* Skip GUI apps on WSL */}}
+  {{- else -}}
+    {{ $apt_cmd = printf "%s %s" $apt_cmd (. | quote) -}}
+  {{- end -}}
 {{ end -}}
 sudo apt-get update
 sudo apt-get install -y {{ $apt_cmd }}

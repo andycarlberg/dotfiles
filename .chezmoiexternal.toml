@@ -1,0 +1,4 @@
+[".config/betterfox/betterfox.js"]
+    type = "file"
+    url = "https://raw.githubusercontent.com/yokoffing/Betterfox/main/user.js"
+    refreshPeriod = "168h"

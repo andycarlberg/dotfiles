@@ -11,3 +11,6 @@ fi
 export FZF_DEFAULT_OPTS='--layout=reverse'
 export LANG='en_US.UTF-8'
 export LC_ALL='en_US.UTF-8'
+if command -v firefox > /dev/null 2>&1; then
+    export BROWSER='firefox'
+fi
