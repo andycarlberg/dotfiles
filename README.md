@@ -37,6 +37,7 @@ This downloads a standalone `chezmoi` binary, prompts for a few configuration va
 | **Runtime manager** | [Mise](https://mise.jdx.dev/) (Node, Python, Go) |
 | **Browser** | [Firefox](https://www.mozilla.org/firefox/) + [Betterfox](https://github.com/yokoffing/Betterfox) |
 | **Package manager** | Homebrew (macOS + Linux), Pacman/Paru (Arch), Apt (Debian) |
+| **AI coding agents** | Claude Code, Gemini/Antigravity, [OpenCode](https://opencode.ai/) |
 
 ## Architecture
 
@@ -82,6 +83,17 @@ fish: ~/.config/fish/conf.d/env.fish        (paths, brew, mise, posix_source env
 ### SSH multi-identity (work machines)
 
 On work machines with a custom `github_ssh_host`, chezmoi manages `~/.ssh/config.d/github.conf` with the personal GitHub host alias (e.g. `github.com-personal → github.com` via a specific SSH key). A `run_once_after_` script adds `Include ~/.ssh/config.d/*` to `~/.ssh/config`. The chezmoi repo remote is automatically converted to SSH using the configured host alias.
+
+### Agent harness sharing (`dot_config/agents/`)
+
+`~/.config/agents/` is the single source of truth for AI coding-agent instructions and skills:
+
+| File | Consumed by |
+|---|---|
+| `AGENTS.md` (global agent defaults) | Claude (`~/.claude/CLAUDE.md` → symlink), Gemini/Antigravity (`~/.gemini/GEMINI.md` → symlink), OpenCode (native agents.md discovery) |
+| `skills/` (shared SKILL.md skills) | Claude (`~/.claude/skills` → symlink), Gemini/Antigravity (`~/.gemini/skills` + `~/.gemini/extensions` → symlinks), OpenCode (via the documented `~/.claude/skills` compatibility path) |
+
+OpenCode needs no extra symlinks; its global config is managed at `dot_config/opencode/opencode.json` (`~/.config/opencode/opencode.json`). Its `~/.config/opencode/cli.json` and `service.json` are per-machine credentials written by `opencode auth` — not managed; run `opencode auth login` after install. OpenCode itself is installed manually and is intentionally absent from `packages.yaml`.
 
 ### Install scripts
 
