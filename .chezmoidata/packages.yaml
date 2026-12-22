@@ -44,6 +44,7 @@ packages:
         - firefox
   darwin:
     brew:
+      - chezmoi
       - gcc
       - font-hack-nerd-font
       - git

@@ -2,7 +2,9 @@ if status is-interactive
 
     # Auto-attach to (or create) a Zellij session when opening a terminal
     # Run `touch ~/.no_zellij` to disable; `rm ~/.no_zellij` to re-enable
-    if not test -e ~/.no_zellij; and type -q zellij; and not set -q ZELLIJ
+    # Require a real TTY: GUI apps (e.g. JetBrains Toolbox) spawn `fish -l -i -c env` to
+    # harvest the environment, and a TTY-less `zellij` launches its standalone GUI window.
+    if isatty stdin; and isatty stdout; and not test -e ~/.no_zellij; and type -q zellij; and not set -q ZELLIJ
         sleep 0.1
         zellij
     end
